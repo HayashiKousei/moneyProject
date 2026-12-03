@@ -1,3 +1,4 @@
+//DOM
 import { CATEGORIES, CATEGORY_COLORS, DEFAULT_BADGE_STYLE } from './config.js';
 
 function formatYen(amount) {

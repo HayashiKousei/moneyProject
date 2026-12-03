@@ -1,3 +1,5 @@
+//収支合計等の計算
+
 import { CATEGORIES } from './config.js';
 
 export function calculateSummary(entries) {

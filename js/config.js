@@ -1,3 +1,4 @@
+//カテゴリ系
 export const STORAGE_KEY = 'lite_kakeibo_entries_v1';
 
 export const CATEGORIES = {

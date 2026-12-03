@@ -1,3 +1,4 @@
+//管理とイベント制御
 import { getTodayString, loadEntries, saveEntries } from './storage.js';
 import { calculateSummary, calculateCategoryBreakdown, filterEntries } from './calculator.js';
 import { renderCategoryOptions, renderSummary, renderBreakdown, renderHistory } from './renderer.js';
