@@ -121,10 +121,10 @@
                     
                     <!-- セグメント切り替え（支出 / 収入） -->
                     <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/60" role="group">
-                        <button type="button" id="btn-type-expense" onclick="setTransactionType('expense')" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-xs transition-all">
+                        <button type="button" id="btn-type-expense" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-xs transition-all">
                             支出 (-)
                         </button>
-                        <button type="button" id="btn-type-income" onclick="setTransactionType('income')" class="px-4 py-1.5 text-xs font-medium rounded-lg text-slate-500 hover:text-slate-800 transition-all">
+                        <button type="button" id="btn-type-income" class="px-4 py-1.5 text-xs font-medium rounded-lg text-slate-500 hover:text-slate-800 transition-all">
                             収入 (+)
                         </button>
                     </div>
@@ -135,14 +135,14 @@
                     <!-- 日付 -->
                     <div class="sm:col-span-3">
                         <label for="input-date" class="block text-[11px] font-medium text-slate-500 mb-1">日付</label>
-                        <input type="date" id="input-date" required class="w-full h-10 px-3 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition">
+                        <input type="date" id="entry-date" required class="w-full h-10 px-3 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition">
                     </div>
 
                     <!-- カテゴリ -->
                     <div class="sm:col-span-3">
                         <label for="input-category" class="block text-[11px] font-medium text-slate-500 mb-1">カテゴリ</label>
                         <div class="relative">
-                            <select id="input-category" class="w-full h-10 pl-3 pr-8 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 appearance-none focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition"></select>
+                            <select id="entry-category" class="w-full h-10 pl-3 pr-8 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 appearance-none focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition"></select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                             </div>

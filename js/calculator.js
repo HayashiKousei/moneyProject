@@ -7,10 +7,11 @@ export function calculateSummary(entries) {
   let expense = 0;
 
   for (const item of entries) {
+    const amount = Number(item.amount) || 0;
     if (item.type === 'income') {
-      income += item.amount;
+      income += amount;
     } else {
-      expense += item.amount;
+      expense += amount;
     }
   }
 
