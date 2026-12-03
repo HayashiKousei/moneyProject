@@ -1,4 +1,4 @@
-import { getTodayString, loadEntries, saveEntries, createSampleEntries } from './storage.js';
+import { getTodayString, loadEntries, saveEntries } from './storage.js';
 import { calculateSummary, calculateCategoryBreakdown, filterEntries } from './calculator.js';
 import { renderCategoryOptions, renderSummary, renderBreakdown, renderHistory } from './renderer.js';
 
@@ -23,8 +23,6 @@ const el = {
   emptyState: document.getElementById('empty-state'),
   filterType: document.getElementById('filter-type'),
   filterKeyword: document.getElementById('filter-keyword'),
-  btnSample: document.getElementById('btn-sample'),
-  btnExport: document.getElementById('btn-export'),
   btnClear: document.getElementById('btn-clear')
 };
 
@@ -52,7 +50,7 @@ function bindEvents() {
     });
   });
 
-  // 新しい記録の追加
+  // 新規記帳
   el.form.addEventListener('submit', (e) => {
     e.preventDefault();
     const date = el.dateInput.value;
@@ -92,8 +90,7 @@ function bindEvents() {
   el.filterType.addEventListener('change', updateHistoryView);
   el.filterKeyword.addEventListener('input', updateHistoryView);
 
-  //全削除
-
+  // 全消去
   el.btnClear.addEventListener('click', () => {
     if (state.entries.length === 0) return;
     if (!confirm('すべての記録を削除しますか？この操作は取り消せません。')) return;

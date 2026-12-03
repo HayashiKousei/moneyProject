@@ -1,5 +1,7 @@
 import { STORAGE_KEY } from './config.js';
 
+import { STORAGE_KEY } from './config.js';
+
 export function getTodayString() {
   const now = new Date();
   const y = now.getFullYear();
