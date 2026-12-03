@@ -1,7 +1,6 @@
 import { getTodayString, loadEntries, saveEntries, createSampleEntries } from './storage.js';
 import { calculateSummary, calculateCategoryBreakdown, filterEntries } from './calculator.js';
 import { renderCategoryOptions, renderSummary, renderBreakdown, renderHistory } from './renderer.js';
-import { exportEntriesToCSV } from './exporter.js';
 
 const state = {
   currentType: 'expense',
@@ -53,7 +52,7 @@ function bindEvents() {
     });
   });
 
-  // 新規記帳
+  // 新しい記録の追加
   el.form.addEventListener('submit', (e) => {
     e.preventDefault();
     const date = el.dateInput.value;
@@ -93,16 +92,7 @@ function bindEvents() {
   el.filterType.addEventListener('change', updateHistoryView);
   el.filterKeyword.addEventListener('input', updateHistoryView);
 
-  // ヘッダーアクション
-  el.btnSample.addEventListener('click', () => {
-    state.entries = [...createSampleEntries(), ...state.entries];
-    saveEntries(state.entries);
-    updateAllViews();
-  });
-
-  el.btnExport.addEventListener('click', () => {
-    exportEntriesToCSV(state.entries);
-  });
+  //全削除
 
   el.btnClear.addEventListener('click', () => {
     if (state.entries.length === 0) return;
