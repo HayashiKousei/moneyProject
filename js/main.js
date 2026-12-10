@@ -9,22 +9,22 @@ const state = {
 };
 
 const el = {
-  form: document.getElementById('entry-form'),
-  segmentBtns: document.querySelectorAll('.segment-btn'),
-  dateInput: document.getElementById('entry-date'),
-  categorySelect: document.getElementById('entry-category'),
-  memoInput: document.getElementById('entry-memo'),
-  amountInput: document.getElementById('entry-amount'),
-  totalBalance: document.getElementById('total-balance'),
-  totalIncome: document.getElementById('total-income'),
-  totalExpense: document.getElementById('total-expense'),
-  breakdownTotal: document.getElementById('breakdown-total'),
-  categoryBreakdown: document.getElementById('category-breakdown'),
-  historyTbody: document.getElementById('history-tbody'),
-  emptyState: document.getElementById('empty-state'),
-  filterType: document.getElementById('filter-type'),
-  filterKeyword: document.getElementById('filter-keyword'),
-  btnClear: document.getElementById('btn-clear')
+  form:               document.getElementById('entry-form'),
+  segmentBtns:        document.querySelectorAll('.segment-btn'),
+  dateInput:          document.getElementById('entry-date'),
+  categorySelect:     document.getElementById('entry-category'),
+  memoInput:          document.getElementById('entry-memo'),
+  amountInput:        document.getElementById('entry-amount'),
+  totalBalance:       document.getElementById('total-balance'),
+  totalIncome:        document.getElementById('total-income'),
+  totalExpense:       document.getElementById('total-expense'),
+  breakdownTotal:     document.getElementById('breakdown-total'),
+  categoryBreakdown:  document.getElementById('category-breakdown'),
+  historyTbody:       document.getElementById('history-tbody'),
+  emptyState:         document.getElementById('empty-state'),
+  filterType:         document.getElementById('filter-type'),
+  filterKeyword:      document.getElementById('filter-keyword'),
+  btnClear:           document.getElementById('btn-clear')
 };
 
 function updateAllViews() {
@@ -52,38 +52,35 @@ function bindEvents() {
   });
 
   // 新規記帳
-  el.form.addEventListener('submit', (e) => {
+  el.form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const date = el.dateInput.value;
-    const category = el.categorySelect.value;
-    const memo = el.memoInput.value.trim();
-    const amount = Number(el.amountInput.value);
 
-    if (!date || !memo || amount <= 0) return;
+    const date = el.dateInput?.value ?? '';
+    const category = el.categorySelect?.value ?? '';
+    const memo = (el.memoInput?.value ?? '').trim();
+    const amount = Number(el.amountInput?.value);
+    const type = el.typeInput?.value || state.currentType || 'expense';
 
-    state.entries.unshift({
-      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-      type: state.currentType,
+    if (!date || Number.isNaN(amount) || amount <= 0) {
+      return;
+    }
+
+    const newEntry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       date,
       category,
-      memo,
-      amount
-    });
+      memo: memo || category,
+      amount,
+      type
+    };
 
+    state.entries.unshift(newEntry);
     saveEntries(state.entries);
-    el.memoInput.value = '';
-    el.amountInput.value = '';
-    updateAllViews();
-  });
 
-  // 1件削除
-  el.historyTbody.addEventListener('click', (e) => {
-    const deleteBtn = e.target.closest('[data-delete-id]');
-    if (!deleteBtn) return;
+    if (el.memoInput) el.memoInput.value = '';
+    if (el.amountInput) el.amountInput.value = '';
+    if (el.amountInput) el.amountInput.focus();
 
-    const targetId = deleteBtn.dataset.deleteId;
-    state.entries = state.entries.filter((item) => item.id !== targetId);
-    saveEntries(state.entries);
     updateAllViews();
   });
 

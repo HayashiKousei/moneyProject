@@ -14,6 +14,7 @@ function escapeHtml(str) {
 }
 
 export function renderCategoryOptions(selectEl, type) {
+  if (!selectEl) return;
   const list = CATEGORIES[type] || [];
   selectEl.innerHTML = list
     .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
@@ -21,13 +22,23 @@ export function renderCategoryOptions(selectEl, type) {
 }
 
 export function renderSummary(els, { income, expense, balance }) {
-  els.totalBalance.textContent = `${balance < 0 ? '-' : ''}${formatYen(balance)}`;
-  els.totalIncome.textContent = `+${formatYen(income)}`;
-  els.totalExpense.textContent = `-${formatYen(expense)}`;
+  if (els.totalBalance) {
+    els.totalBalance.textContent = `${balance < 0 ? '-' : ''}${formatYen(balance)}`;
+  }
+  if (els.totalIncome) {
+    els.totalIncome.textContent = `+${formatYen(income)}`;
+  }
+  if (els.totalExpense) {
+    els.totalExpense.textContent = `-${formatYen(expense)}`;
+  }
 }
 
 export function renderBreakdown(els, { totalExpense, items }) {
-  els.breakdownTotal.textContent = formatYen(totalExpense);
+  if (els.breakdownTotal) {
+    els.breakdownTotal.textContent = formatYen(totalExpense);
+  }
+
+  if (!els.categoryBreakdown) return;
 
   if (totalExpense === 0 || items.length === 0) {
     els.categoryBreakdown.innerHTML = '<p class="muted-text">支出データがありません</p>';
@@ -53,13 +64,15 @@ export function renderBreakdown(els, { totalExpense, items }) {
 }
 
 export function renderHistory(els, filteredEntries) {
+  if (!els.historyTbody) return;
+
   if (filteredEntries.length === 0) {
     els.historyTbody.innerHTML = '';
-    els.emptyState.classList.remove('hidden');
+    els.emptyState?.classList.remove('hidden');
     return;
   }
 
-  els.emptyState.classList.add('hidden');
+  els.emptyState?.classList.add('hidden');
   els.historyTbody.innerHTML = filteredEntries
     .map((item) => {
       const style = CATEGORY_COLORS[item.category] || DEFAULT_BADGE_STYLE;
@@ -85,3 +98,4 @@ export function renderHistory(els, filteredEntries) {
     })
     .join('');
 }
+
