@@ -177,44 +177,32 @@
         <!-- 3. メインコンテンツグリッド（左：履歴リスト / 右：カテゴリ別内訳） -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- 取引履歴リスト -->
-            <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-                <!-- ヘッダー＆フィルター -->
-                <div class="p-4 sm:px-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
-                        <h2 class="text-sm font-semibold text-slate-800">取引履歴</h2>
-                        <span id="history-tbody" class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 tabular-nums">0件</span>
-                    </div>
-
-                    <!-- 絞り込みコントロール -->
-                    <div class="flex items-center gap-2">
-                        <select id="filter-type" onchange="renderAll()" class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-400">
-                            <option value="all">すべて</option>
-                            <option value="expense">支出のみ</option>
-                            <option value="income">収入のみ</option>
-                        </select>
-                        <input type="text" id="filter-keyword" oninput="renderAll()" placeholder="メモ・費目で検索..." class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 w-36 sm:w-44 focus:bg-white focus:outline-none focus:border-slate-400">
-                    </div>
+            <!-- 取引履歴カード -->
+            <section class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <h2 class="text-sm font-semibold text-slate-800">取引履歴</h2>
+                <div class="flex flex-wrap items-center gap-2">
+                <select id="filter-type" class="rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-1.5 text-xs text-slate-700">
+                    <option value="all">すべて</option>
+                    <option value="expense">支出</option>
+                    <option value="income">収入</option>
+                </select>
+                <input
+                    type="text" id="filter-keyword" placeholder="メモ・費目で検索..."
+                    class="rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-1.5 text-xs text-slate-700"/>
                 </div>
+            </div>
 
-                <!-- リスト本体 -->
-                <div id="history-list" class="divide-y divide-slate-100 max-h-[460px] overflow-y-auto">
-                    <!-- JSで動的に描画 -->
-                </div>
-
-                <!-- 空状態メッセージ -->
-                <div id="empty-message" class="hidden py-14 px-4 text-center">
-                    <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                    </div>
-                    <p class="text-sm font-medium text-slate-600">表示する取引データがありません</p>
-                    <p class="text-xs text-slate-400 mt-1">上のフォームから記録するか、「サンプル読込」をお試しください。</p>
-                </div>
+            <!-- 下部：最初から用意しておく履歴ボード -->
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 max-h-72 overflow-y-auto">
+                <div id="history-tbody" class="flex flex-col gap-2"></div>
+                <p id="empty-state" class="hidden py-6 text-center text-xs text-slate-400">
+                まだ取引履歴がありません
+                </p>
+            </div>
             </section>
 
-            <!-- カテゴリ別支出グラフ（5カラム） -->
+            <!-- カテゴリ別支出グラフ -->
             <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-sm font-semibold text-slate-800">カテゴリ別支出</h2>

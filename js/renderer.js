@@ -78,24 +78,36 @@ export function renderHistory(els, filteredEntries) {
       const style = CATEGORY_COLORS[item.category] || DEFAULT_BADGE_STYLE;
       const isIncome = item.type === 'income';
       const sign = isIncome ? '+' : '-';
-      const amountClass = isIncome ? 'income-text' : 'expense-text';
+      const amountClass = isIncome ? 'text-emerald-600 font-semibold' : 'text-slate-800 font-semibold';
 
       return `
-        <tr>
-          <td class="date-cell">${escapeHtml(item.date)}</td>
-          <td>
-            <span class="badge" style="background:${style.bg}; color:${style.text};">
+        <div class="flex items-center justify-between gap-3 rounded-xl bg-white border border-slate-200/70 px-3.5 py-2.5 text-xs shadow-2xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-slate-400 shrink-0 tabular-nums">${escapeHtml(item.date)}</span>
+            <span
+              class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium shrink-0"
+              style="background:${style.bg}; color:${style.text};"
+            >
               ${escapeHtml(item.category)}
             </span>
-          </td>
-          <td>${escapeHtml(item.memo)}</td>
-          <td class="align-right amount-cell ${amountClass}">${sign}${formatYen(item.amount)}</td>
-          <td class="align-center">
-            <button type="button" class="btn-delete" data-delete-id="${escapeHtml(item.id)}" aria-label="削除">削除</button>
-          </td>
-        </tr>
+            <span class="text-slate-700 truncate">${escapeHtml(item.memo)}</span>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="tabular-nums ${amountClass}">${sign}${formatYen(item.amount)}</span>
+            <button
+              type="button"
+              class="btn-delete px-2 py-1 rounded-lg text-[11px] text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition"
+              data-delete-id="${escapeHtml(item.id)}"
+              aria-label="削除"
+            >
+              削除
+            </button>
+          </div>
+        </div>
       `;
     })
     .join('');
 }
+
 
